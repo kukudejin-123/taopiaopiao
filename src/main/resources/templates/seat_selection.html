@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>选座 - 淘票票</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF4D4F;
+            --bg: #f5f5f5;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --text-secondary: #999999;
+            --border: #eeeeee;
+            --seat-available: #52c41a;
+            --seat-sold: #e0e0e0;
+            --seat-selected: #FF4D4F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+            background: #1a1a2e;
+            color: var(--text);
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .back-header {
+            background: #1a1a2e;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .back-header a {
+            color: #fff;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .back-header .header-info {
+            flex: 1;
+        }
+
+        .back-header .title {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-header .subtitle {
+            color: rgba(255,255,255,0.6);
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        /* Screen */
+        .screen-area {
+            text-align: center;
+            padding: 20px 16px 10px;
+        }
+
+        .screen-label {
+            display: inline-block;
+            color: rgba(255,255,255,0.4);
+            font-size: 12px;
+            letter-spacing: 2px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(255,255,255,0.15);
+            width: 60%;
+            text-align: center;
+        }
+
+        /* Seat Legend */
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            padding: 16px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255,255,255,0.7);
+            font-size: 11px;
+        }
+
+        .legend-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }
+
+        .legend-dot.available {
+            background: var(--seat-available);
+        }
+
+        .legend-dot.sold {
+            background: var(--seat-sold);
+        }
+
+        .legend-dot.selected {
+            background: var(--seat-selected);
+        }
+
+        /* Seat Map */
+        .seat-map {
+            padding: 16px;
+            overflow-x: auto;
+        }
+
+        .seat-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+            gap: 4px;
+            justify-content: center;
+        }
+
+        .row-label {
+            color: rgba(255,255,255,0.5);
+            font-size: 11px;
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .seat {
+            width: 28px;
+            height: 24px;
+            border-radius: 4px 4px 2px 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            cursor: pointer;
+            transition: all 0.15s;
+            border: none;
+            background: var(--seat-available);
+            color: #fff;
+        }
+
+        .seat.sold {
+            background: var(--seat-sold);
+            cursor: not-allowed;
+            color: #bbb;
+        }
+
+        .seat.selected {
+            background: var(--seat-selected);
+            transform: scale(1.1);
+        }
+
+        .seat.gap {
+            background: transparent;
+            cursor: default;
+        }
+
+        /* Bottom Bar */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: rgba(30,30,50,0.98);
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            z-index: 100;
+        }
+
+        .selected-info {
+            color: #fff;
+        }
+
+        .selected-seats {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .selected-count {
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .confirm-btn {
+            background: linear-gradient(135deg, #FF4D4F, #E63946);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 22px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .confirm-btn.disabled {
+            background: #555;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="back-header">
+        <a href="javascript:history.back()"><i class="fas fa-chevron-left"></i></a>
+        <div class="header-info" th:if="${schedule != null}">
+            <div class="title" th:text="${schedule.movieName}"></div>
+            <div class="subtitle">
+                <span th:text="${schedule.cinemaName}"></span>
+                <span> | </span>
+                <span th:text="${schedule.hallName}"></span>
+                <span> | </span>
+                <span th:text="${#strings.substring(schedule.startTime.toString(), 11, 16)}"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen -->
+    <div class="screen-area">
+        <div class="screen-label">银 幕</div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+        <div class="legend-item">
+            <div class="legend-dot available"></div>
+            <span>可选</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-dot sold"></div>
+            <span>已售</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-dot selected"></div>
+            <span>已选</span>
+        </div>
+    </div>
+
+    <!-- Seat Map -->
+    <div class="seat-map" id="seatMap" th:if="${schedule != null}">
+        <th:block th:each="entry : ${seatsByRow}">
+            <div class="seat-row">
+                <span class="row-label" th:text="${entry.key}"></span>
+                <th:block th:each="seat : ${entry.value}">
+                    <button class="seat"
+                            th:classappend="${soldSeatIds.contains(seat.id) ? 'sold' : ''}"
+                            th:attr="data-seat-id=${seat.id}, data-row=${seat.rowNo}, data-col=${seat.colNo}"
+                            th:disabled="${soldSeatIds.contains(seat.id)}"
+                            th:text="${seat.colNo}"
+                            onclick="toggleSeat(this)">
+                    </button>
+                </th:block>
+            </div>
+        </th:block>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="bottom-bar" th:if="${schedule != null}">
+        <div class="selected-info">
+            <div class="selected-seats" id="selectedSeats">未选择座位</div>
+            <div class="selected-count" id="selectedCount" th:text="'¥' + ${schedule.price} + '/张'"></div>
+        </div>
+        <form id="orderForm" th:action="@{/order/confirm}" method="post">
+            <input type="hidden" name="scheduleId" th:value="${schedule.id}">
+            <input type="hidden" name="seatIds" id="seatIdsInput" value="">
+            <button type="submit" class="confirm-btn disabled" id="confirmBtn" onclick="return prepareOrder()">
+                请先选座
+            </button>
+        </form>
+    </div>
+
+    <script>
+        let selectedSeats = [];
+
+        function toggleSeat(btn) {
+            const seatId = btn.getAttribute('data-seat-id');
+            const row = btn.getAttribute('data-row');
+            const col = btn.getAttribute('data-col');
+
+            if (btn.classList.contains('sold')) return;
+
+            if (btn.classList.contains('selected')) {
+                btn.classList.remove('selected');
+                selectedSeats = selectedSeats.filter(s => s.id !== seatId);
+            } else {
+                if (selectedSeats.length >= 4) {
+                    alert('最多选择4个座位');
+                    return;
+                }
+                btn.classList.add('selected');
+                selectedSeats.push({id: seatId, row: row, col: col});
+            }
+
+            updateBottomBar();
+        }
+
+        function updateBottomBar() {
+            const seatsEl = document.getElementById('selectedSeats');
+            const countEl = document.getElementById('selectedCount');
+            const btn = document.getElementById('confirmBtn');
+            const input = document.getElementById('seatIdsInput');
+
+            if (selectedSeats.length === 0) {
+                seatsEl.textContent = '未选择座位';
+                btn.textContent = '请先选座';
+                btn.classList.add('disabled');
+            } else {
+                const desc = selectedSeats.map(s => s.row + '排' + s.col + '座').join('、');
+                seatsEl.textContent = desc;
+                btn.textContent = '确认选座';
+                btn.classList.remove('disabled');
+                input.value = selectedSeats.map(s => s.id).join(',');
+            }
+        }
+
+        function prepareOrder() {
+            if (selectedSeats.length === 0) {
+                alert('请先选择座位');
+                return false;
+            }
+            // 还需要手机号，重定向到确认页面通过表单提交
+            return true;
+        }
+    </script>
+
+</body>
+</html>

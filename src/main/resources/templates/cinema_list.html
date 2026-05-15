@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>影院列表 - 淘票票</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF4D4F;
+            --bg: #f5f5f5;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --text-secondary: #999999;
+            --border: #eeeeee;
+            --shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding-bottom: 70px;
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            padding: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header a {
+            color: var(--text);
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .header span {
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        /* Cinema List */
+        .cinema-list {
+            padding: 12px 16px;
+        }
+
+        .region-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 16px 0 10px;
+            padding-left: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .region-title:first-child {
+            margin-top: 0;
+        }
+
+        .cinema-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        .cinema-card:active {
+            transform: scale(0.98);
+        }
+
+        .cinema-info {
+            flex: 1;
+        }
+
+        .cinema-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .cinema-address {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .cinema-phone {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .cinema-arrow {
+            color: #ccc;
+            font-size: 16px;
+        }
+
+        .cinema-tags {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .cinema-tag {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .cinema-tag.vip {
+            border-color: #FAAD14;
+            color: #FAAD14;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 12px;
+            border-top: 1px solid var(--border);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <a href="javascript:history.back()"><i class="fas fa-chevron-left"></i></a>
+        <span>影院列表</span>
+    </div>
+
+    <!-- Cinema List -->
+    <div class="cinema-list">
+        <div th:if="${not #lists.isEmpty(cinemas)}">
+            <th:block th:each="cinema : ${cinemas}">
+                <a class="cinema-card" th:if="${cinema.region != null}"
+                   th:href="@{'/cinema/' + ${cinema.id}}"
+                   style="text-decoration:none; color:inherit;">
+                    <div class="cinema-info">
+                        <div class="cinema-name" th:text="${cinema.name}"></div>
+                        <div class="cinema-address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span th:text="${cinema.address}"></span>
+                        </div>
+                        <div class="cinema-phone" th:if="${cinema.phone != null}">
+                            <i class="fas fa-phone"></i>
+                            <span th:text="${cinema.phone}"></span>
+                        </div>
+                        <div class="cinema-tags">
+                            <span class="cinema-tag vip">可退票</span>
+                            <span class="cinema-tag">小吃</span>
+                            <span class="cinema-tag">停车</span>
+                        </div>
+                    </div>
+                    <span class="cinema-arrow"><i class="fas fa-chevron-right"></i></span>
+                </a>
+            </th:block>
+        </div>
+        <div th:if="${#lists.isEmpty(cinemas)}" class="empty-state">
+            <i class="fas fa-building"></i>
+            <p>暂无影院信息</p>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <a href="/" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="/cinemas" class="nav-item active">
+            <i class="fas fa-building"></i>
+            <span>影院</span>
+        </a>
+        <a href="/orders" class="nav-item">
+            <i class="fas fa-ticket-alt"></i>
+            <span>订单</span>
+        </a>
+    </div>
+
+</body>
+</html>
