@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>申请退款 - 淘票票</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF4D4F;
+            --bg: #f5f5f5;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --text-secondary: #999999;
+            --border: #eeeeee;
+            --shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+        .header {
+            background: linear-gradient(135deg, #FF4D4F, #E63946);
+            color: #fff;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header a { color: #fff; font-size: 20px; text-decoration: none; margin-right: 12px; }
+        .header span { font-size: 17px; font-weight: 600; }
+
+        .warn-card {
+            background: #FFF7E6;
+            margin: 16px;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        .warn-card i { font-size: 40px; color: #FA8C16; margin-bottom: 12px; display: block; }
+        .warn-card .title { font-size: 18px; font-weight: 700; color: #333; margin-bottom: 8px; }
+        .warn-card .desc { font-size: 13px; color: #999; }
+
+        .detail-card {
+            background: var(--card-bg);
+            margin: 0 16px 12px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 16px;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .detail-row:last-child { border-bottom: none; }
+        .detail-row .label { font-size: 14px; color: var(--text-secondary); }
+        .detail-row .value { font-size: 14px; font-weight: 500; }
+
+        .refund-info {
+            background: #F6FFED;
+            margin: 0 16px 12px;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .refund-info .title { font-size: 14px; font-weight: 600; color: #52C41A; margin-bottom: 8px; }
+        .refund-info .item { font-size: 13px; color: #666; padding: 4px 0; }
+
+        .action-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            padding: 12px 16px;
+            box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+        }
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            display: block;
+        }
+        .btn-primary { background: linear-gradient(135deg, #FF4D4F, #E63946); color: #fff; }
+        .btn-outline { border: 1px solid var(--primary); color: var(--primary); background: #fff; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a th:href="'/order/' + ${order.id}"><i class="fas fa-chevron-left"></i></a>
+    <span>申请退款</span>
+</div>
+
+<div class="warn-card">
+    <i class="fas fa-exclamation-triangle"></i>
+    <div class="title">确认退款？</div>
+    <div class="desc">退款后订单将无法恢复，积分和优惠券将返还至您的账户</div>
+</div>
+
+<div class="detail-card" th:if="${order != null}">
+    <div class="detail-row">
+        <span class="label">影片</span>
+        <span class="value" th:text="${order.movieName}"></span>
+    </div>
+    <div class="detail-row">
+        <span class="label">影院</span>
+        <span class="value" th:text="${order.cinemaName}"></span>
+    </div>
+    <div class="detail-row" th:if="${order.startTime != null}">
+        <span class="label">场次</span>
+        <span class="value" th:text="${#strings.substring(order.startTime.toString(), 0, 16)}"></span>
+    </div>
+    <div class="detail-row">
+        <span class="label">退款金额</span>
+        <span class="value" style="color:#FF4D4F;font-weight:700;" th:text="'¥' + ${order.totalAmount}"></span>
+    </div>
+</div>
+
+<div class="refund-info">
+    <div class="title"><i class="fas fa-undo"></i> 返还明细</div>
+    <div class="item" th:if="${refundPoints != null and refundPoints > 0}">
+        <i class="fas fa-coins"></i> 返还积分：<span th:text="${refundPoints}"></span> 积分
+    </div>
+    <div class="item" th:if="${refundPoints == null or refundPoints == 0}">
+        <i class="fas fa-coins"></i> 未使用积分抵扣
+    </div>
+    <div class="item" th:if="${hasCouponRefund}">
+        <i class="fas fa-ticket-alt"></i> 返还已使用的优惠券
+    </div>
+    <div class="item" th:unless="${hasCouponRefund}">
+        <i class="fas fa-ticket-alt"></i> 未使用优惠券
+    </div>
+    <div class="item">
+        <i class="fas fa-minus-circle"></i> 扣回奖励积分：<span th:text="${earnedPoints}"></span> 积分
+    </div>
+</div>
+
+<div class="action-bar">
+    <a th:href="'/order/' + ${order.id}" class="btn btn-outline">返回</a>
+    <form method="post" th:action="'/order/' + ${order.id} + '/refund'" style="flex:1;">
+        <button type="submit" class="btn btn-primary" style="width:100%;" onclick="return confirm('确定退款？退款后无法恢复')">确认退款</button>
+    </form>
+</div>
+
+</body>
+</html>

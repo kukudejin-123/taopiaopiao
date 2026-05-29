@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>我的 - 淘票票</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF4D4F;
+            --primary-dark: #E63946;
+            --bg: #f5f5f5;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --text-secondary: #999999;
+            --border: #eeeeee;
+            --shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding-bottom: 70px;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            background: linear-gradient(135deg, #FF4D4F, #E63946, #c0392b);
+            padding: 40px 20px 30px;
+            position: relative;
+        }
+
+        .profile-user {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .profile-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.25);
+            border: 2px solid rgba(255,255,255,0.5);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .profile-name {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .profile-phone {
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* Stats Cards */
+        .stats-row {
+            display: flex;
+            gap: 0;
+            margin: -16px 16px 16px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-item {
+            flex: 1;
+            text-align: center;
+            padding: 18px 8px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .stat-item:active {
+            background: #f9f9f9;
+        }
+
+        .stat-item + .stat-item {
+            border-left: 1px solid var(--border);
+        }
+
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 6px;
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .stat-icon.points { background: linear-gradient(135deg, #ff9800, #f57c00); }
+        .stat-icon.coupon { background: linear-gradient(135deg, #FF4D4F, #E63946); }
+        .stat-icon.order { background: linear-gradient(135deg, #3a7bfd, #2196f3); }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .stat-value.points-val { color: #ff9800; }
+        .stat-value.coupon-val { color: var(--primary); }
+        .stat-value.order-val { color: #3a7bfd; }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* Section */
+        .section {
+            margin: 16px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-title i {
+            font-size: 14px;
+        }
+
+        .section-title i.fa-ticket-alt { color: var(--primary); }
+        .section-title i.fa-receipt { color: #3a7bfd; }
+
+        .section-more {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        /* Coupon Cards */
+        .coupon-cards {
+            padding: 12px 16px;
+        }
+
+        .coupon-card {
+            display: flex;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .coupon-card:last-child { margin-bottom: 0; }
+
+        .coupon-card.used {
+            opacity: 0.5;
+        }
+
+        .coupon-card.expired {
+            opacity: 0.4;
+        }
+
+        .coupon-card-left {
+            width: 90px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 8px;
+            flex-shrink: 0;
+        }
+
+        .coupon-card-left.type-deduct {
+            background: linear-gradient(135deg, #FF4D4F, #E63946);
+            color: #fff;
+        }
+
+        .coupon-card-left.type-discount {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: #fff;
+        }
+
+        .coupon-card.used .coupon-card-left,
+        .coupon-card.expired .coupon-card-left {
+            background: #bbb !important;
+        }
+
+        .coupon-amount {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .coupon-amount small { font-size: 12px; }
+
+        .coupon-type-label {
+            font-size: 10px;
+            margin-top: 4px;
+            opacity: 0.8;
+        }
+
+        .coupon-card-right {
+            flex: 1;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .coupon-card-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .coupon-card-condition {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 3px;
+        }
+
+        .coupon-card-expire {
+            font-size: 10px;
+            color: #bbb;
+            margin-top: 3px;
+        }
+
+        .coupon-card-status {
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .coupon-card-status.status-available { color: #52c41a; }
+        .coupon-card-status.status-used { color: #999; }
+        .coupon-card-status.status-expired { color: #999; }
+
+        .no-data {
+            padding: 20px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        /* Order Cards */
+        .order-cards {
+            padding: 0;
+        }
+
+        .order-card {
+            border-bottom: 1px solid var(--border);
+            padding: 14px 16px;
+        }
+
+        .order-card:last-child { border-bottom: none; }
+
+        .order-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .order-movie-name {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .order-status-tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .order-status-tag.paid {
+            background: #F6FFED;
+            color: #52c41a;
+        }
+
+        .order-status-tag.unpaid {
+            background: #FFF7E6;
+            color: #FAAD14;
+        }
+
+        .order-card-info {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .order-card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .order-amount {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .order-no {
+            font-size: 10px;
+            color: #ccc;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 12px;
+            border-top: 1px solid var(--border);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        .nav-item.active { color: var(--primary); }
+        .nav-item i { font-size: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <div class="profile-user">
+            <div class="profile-avatar" th:text="${#strings.substring(user.nickname, user.nickname.length() - 1)}"></div>
+            <div>
+                <div class="profile-name" th:text="${user.nickname}"></div>
+                <div class="profile-phone" th:text="${user.phone}"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+        <div class="stat-item" onclick="scrollToSection('pointsSection')">
+            <div class="stat-icon points"><i class="fas fa-coins"></i></div>
+            <div class="stat-value points-val" th:text="${user.points}"></div>
+            <div class="stat-label">积分</div>
+        </div>
+        <div class="stat-item" onclick="scrollToSection('couponSection')">
+            <div class="stat-icon coupon"><i class="fas fa-ticket-alt"></i></div>
+            <div class="stat-value coupon-val" th:text="${couponCount}"></div>
+            <div class="stat-label">优惠券</div>
+        </div>
+        <div class="stat-item" onclick="scrollToSection('orderSection')">
+            <div class="stat-icon order"><i class="fas fa-receipt"></i></div>
+            <div class="stat-value order-val" th:text="${#lists.size(orders)}"></div>
+            <div class="stat-label">订单</div>
+        </div>
+    </div>
+
+    <!-- Points Detail -->
+    <div class="section" id="pointsSection">
+        <div class="section-header">
+            <div class="section-title"><i class="fas fa-coins" style="color:#ff9800"></i> 我的积分</div>
+        </div>
+        <div style="padding:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                    <div style="font-size:28px;font-weight:700;color:#ff9800;" th:text="${user.points}"></div>
+                    <div style="font-size:12px;color:#999;margin-top:4px;">100积分 = 1元，下单时可抵扣</div>
+                </div>
+                <div style="font-size:12px;color:#999;">消费1元 = 10积分</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coupons -->
+    <div class="section" id="couponSection">
+        <div class="section-header">
+            <div class="section-title"><i class="fas fa-ticket-alt"></i> 我的优惠券</div>
+            <span style="font-size:12px;color:#999;" th:text="${couponCount} + '张可用'"></span>
+        </div>
+        <div class="coupon-cards" th:if="${!#lists.isEmpty(allCoupons)}">
+            <th:block th:each="coupon : ${allCoupons}">
+                <div class="coupon-card"
+                     th:classappend="${coupon.userCouponStatus == 1} ? 'used' : (${coupon.userCouponStatus == 2} ? 'expired' : '')">
+                    <div class="coupon-card-left"
+                         th:classappend="${coupon.type == 1} ? 'type-deduct' : 'type-discount'">
+                        <div class="coupon-amount">
+                            <small>¥</small>
+                            <span th:if="${coupon.type == 1}" th:text="${coupon.discount.intValue()}"></span>
+                            <span th:if="${coupon.type == 2}" th:text="${#numbers.formatDecimal(coupon.discount * 100, 1, 0)} + '折'"></span>
+                        </div>
+                        <div class="coupon-type-label" th:text="${coupon.type == 1} ? '满减券' : '折扣券'"></div>
+                    </div>
+                    <div class="coupon-card-right">
+                        <div class="coupon-card-name" th:text="${coupon.name}"></div>
+                        <div class="coupon-card-condition" th:text="'满' + ${coupon.minAmount.intValue()} + '元可用'"></div>
+                        <div class="coupon-card-expire" th:text="'有效期至 ' + ${#strings.substring(coupon.endTime.toString(), 0, 10)}"></div>
+                        <div th:if="${coupon.userCouponStatus == 0}" class="coupon-card-status status-available">可使用</div>
+                        <div th:if="${coupon.userCouponStatus == 1}" class="coupon-card-status status-used">已使用</div>
+                        <div th:if="${coupon.userCouponStatus == 2}" class="coupon-card-status status-expired">已过期</div>
+                    </div>
+                </div>
+            </th:block>
+        </div>
+        <div class="no-data" th:if="${#lists.isEmpty(allCoupons)}">暂无优惠券</div>
+    </div>
+
+    <!-- Orders -->
+    <div class="section" id="orderSection">
+        <div class="section-header">
+            <div class="section-title"><i class="fas fa-receipt"></i> 我的订单</div>
+        </div>
+        <div class="order-cards" th:if="${!#lists.isEmpty(orders)}">
+            <th:block th:each="order : ${orders}">
+                <a th:href="'/order/' + ${order.id}" class="order-card" style="display:block;text-decoration:none;color:var(--text);">
+                    <div class="order-card-top">
+                        <div class="order-movie-name" th:text="${order.movieName}"></div>
+                        <span th:if="${order.status == 1}" class="order-status-tag paid">已支付</span>
+                        <span th:if="${order.status != 1}" class="order-status-tag unpaid">待支付</span>
+                    </div>
+                    <div class="order-card-info">
+                        <div th:text="${order.cinemaName} + ' · ' + ${order.hallName}"></div>
+                        <div>
+                            <span th:text="${order.startTime != null} ? ${#strings.substring(order.startTime.toString(), 0, 16)} : ''"></span>
+                            <span> · </span>
+                            <span th:text="${order.seatsInfo}"></span>
+                        </div>
+                    </div>
+                    <div class="order-card-bottom">
+                        <span class="order-no" th:text="${order.orderNo}"></span>
+                        <span class="order-amount" th:text="'¥' + ${order.totalAmount}"></span>
+                    </div>
+                </a>
+            </th:block>
+        </div>
+        <div class="no-data" th:if="${#lists.isEmpty(orders)}">暂无订单记录</div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <a href="/" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="/cinemas" class="nav-item">
+            <i class="fas fa-building"></i>
+            <span>影院</span>
+        </a>
+        <a href="/my" class="nav-item active">
+            <i class="fas fa-user"></i>
+            <span>我的</span>
+        </a>
+    </div>
+
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+
+</body>
+</html>

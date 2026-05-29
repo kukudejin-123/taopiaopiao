@@ -8,165 +8,185 @@
     <style>
         :root {
             --primary: #FF4D4F;
-            --bg: #f5f5f5;
-            --card-bg: #ffffff;
-            --text: #333333;
-            --text-secondary: #999999;
-            --border: #eeeeee;
-            --seat-available: #52c41a;
-            --seat-sold: #e0e0e0;
+            --primary-dark: #E63946;
+            --bg-dark: #15151e;
+            --bg-card: #1e1e2d;
+            --seat-available: #3a7bfd;
+            --seat-sold: #2a2a3a;
             --seat-selected: #FF4D4F;
+            --seat-couple: #ff6b9d;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
-            background: #1a1a2e;
-            color: var(--text);
+            background: var(--bg-dark);
+            color: #fff;
             max-width: 480px;
             margin: 0 auto;
             min-height: 100vh;
-            padding-bottom: 100px;
+            padding-bottom: 120px;
         }
 
+        /* Header */
         .back-header {
-            background: #1a1a2e;
-            padding: 12px 16px;
+            background: var(--bg-dark);
+            padding: 14px 16px;
             display: flex;
             align-items: center;
             gap: 12px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .back-header a {
             color: #fff;
             font-size: 18px;
             text-decoration: none;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
         }
 
-        .back-header .header-info {
-            flex: 1;
-        }
+        .back-header .header-info { flex: 1; }
 
         .back-header .title {
-            color: #fff;
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 16px;
+            font-weight: 700;
         }
 
         .back-header .subtitle {
-            color: rgba(255,255,255,0.6);
-            font-size: 11px;
-            margin-top: 2px;
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+            margin-top: 3px;
         }
 
-        /* Screen */
+        /* Screen Area - curved screen */
         .screen-area {
             text-align: center;
-            padding: 20px 16px 10px;
+            padding: 30px 20px 0;
+            position: relative;
         }
 
-        .screen-label {
-            display: inline-block;
-            color: rgba(255,255,255,0.4);
-            font-size: 12px;
-            letter-spacing: 2px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid rgba(255,255,255,0.15);
-            width: 60%;
-            text-align: center;
+        .screen-curve {
+            width: 80%;
+            margin: 0 auto;
+            height: 6px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), rgba(255,255,255,0.4), rgba(255,255,255,0.25), transparent);
+            border-radius: 50% / 100%;
+            box-shadow: 0 -8px 30px rgba(100,140,255,0.15);
         }
 
-        /* Seat Legend */
+        .screen-text {
+            color: rgba(255,255,255,0.3);
+            font-size: 11px;
+            letter-spacing: 6px;
+            margin-top: 10px;
+        }
+
+        /* Legend */
         .legend {
             display: flex;
             justify-content: center;
-            gap: 24px;
-            padding: 16px;
+            gap: 20px;
+            padding: 20px 16px 8px;
         }
 
         .legend-item {
             display: flex;
             align-items: center;
             gap: 6px;
-            color: rgba(255,255,255,0.7);
+            color: rgba(255,255,255,0.5);
             font-size: 11px;
         }
 
         .legend-dot {
             width: 16px;
-            height: 16px;
-            border-radius: 3px;
+            height: 12px;
+            border-radius: 3px 3px 2px 2px;
         }
 
-        .legend-dot.available {
-            background: var(--seat-available);
-        }
-
-        .legend-dot.sold {
-            background: var(--seat-sold);
-        }
-
-        .legend-dot.selected {
-            background: var(--seat-selected);
-        }
+        .legend-dot.available { background: var(--seat-available); }
+        .legend-dot.sold { background: var(--seat-sold); }
+        .legend-dot.selected { background: var(--seat-selected); }
 
         /* Seat Map */
         .seat-map {
-            padding: 16px;
+            padding: 12px 8px;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .seat-row {
             display: flex;
             align-items: center;
-            margin-bottom: 6px;
-            gap: 4px;
+            margin-bottom: 8px;
             justify-content: center;
         }
 
         .row-label {
-            color: rgba(255,255,255,0.5);
+            color: rgba(255,255,255,0.3);
             font-size: 11px;
             width: 20px;
             text-align: center;
             flex-shrink: 0;
+            margin-right: 4px;
+        }
+
+        .seats-group {
+            display: flex;
+            gap: 6px;
         }
 
         .seat {
-            width: 28px;
-            height: 24px;
-            border-radius: 4px 4px 2px 2px;
+            width: 30px;
+            height: 26px;
+            border-radius: 6px 6px 3px 3px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 9px;
             cursor: pointer;
-            transition: all 0.15s;
+            transition: all 0.2s ease;
             border: none;
             background: var(--seat-available);
-            color: #fff;
+            color: rgba(255,255,255,0.9);
+            position: relative;
+        }
+
+        .seat:hover:not(.sold):not(.gap) {
+            filter: brightness(1.2);
+            transform: scale(1.05);
         }
 
         .seat.sold {
             background: var(--seat-sold);
             cursor: not-allowed;
-            color: #bbb;
+            color: rgba(255,255,255,0.15);
         }
 
         .seat.selected {
             background: var(--seat-selected);
-            transform: scale(1.1);
+            color: #fff;
+            transform: scale(1.08);
+            box-shadow: 0 0 12px rgba(255,77,79,0.5);
         }
 
         .seat.gap {
             background: transparent;
             cursor: default;
+            width: 16px;
+        }
+
+        /* Seat type: couple */
+        .seat.couple {
+            background: var(--seat-couple);
         }
 
         /* Bottom Bar */
@@ -177,46 +197,91 @@
             transform: translateX(-50%);
             width: 100%;
             max-width: 480px;
-            background: rgba(30,30,50,0.98);
-            padding: 14px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            backdrop-filter: blur(10px);
-            border-top: 1px solid rgba(255,255,255,0.1);
+            background: rgba(21,21,30,0.96);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255,255,255,0.06);
             z-index: 100;
         }
 
-        .selected-info {
-            color: #fff;
+        .bottom-selected-preview {
+            display: flex;
+            gap: 8px;
+            padding: 12px 16px 0;
+            min-height: 36px;
+            flex-wrap: wrap;
         }
 
-        .selected-seats {
+        .seat-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255,77,79,0.15);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .seat-tag i { font-size: 10px; }
+
+        .bottom-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px 16px;
+        }
+
+        .price-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-amount {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .price-amount small {
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 400;
         }
 
-        .selected-count {
+        .price-hint {
             font-size: 11px;
-            color: rgba(255,255,255,0.6);
+            color: rgba(255,255,255,0.4);
         }
 
         .confirm-btn {
             background: linear-gradient(135deg, #FF4D4F, #E63946);
             color: #fff;
             border: none;
-            padding: 12px 28px;
-            border-radius: 22px;
-            font-size: 15px;
+            padding: 12px 32px;
+            border-radius: 24px;
+            font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(255,77,79,0.35);
+        }
+
+        .confirm-btn:active {
+            transform: scale(0.96);
         }
 
         .confirm-btn.disabled {
-            background: #555;
+            background: rgba(255,255,255,0.1);
+            box-shadow: none;
             pointer-events: none;
+            color: rgba(255,255,255,0.3);
+        }
+
+        /* Empty hint */
+        .empty-hint {
+            color: rgba(255,255,255,0.3);
+            font-size: 12px;
+            padding: 4px 0;
         }
     </style>
 </head>
@@ -229,9 +294,9 @@
             <div class="title" th:text="${schedule.movieName}"></div>
             <div class="subtitle">
                 <span th:text="${schedule.cinemaName}"></span>
-                <span> | </span>
+                <span> · </span>
                 <span th:text="${schedule.hallName}"></span>
-                <span> | </span>
+                <span> · </span>
                 <span th:text="${#strings.substring(schedule.startTime.toString(), 11, 16)}"></span>
             </div>
         </div>
@@ -239,7 +304,8 @@
 
     <!-- Screen -->
     <div class="screen-area">
-        <div class="screen-label">银 幕</div>
+        <div class="screen-curve"></div>
+        <div class="screen-text">银 幕</div>
     </div>
 
     <!-- Legend -->
@@ -263,72 +329,85 @@
         <th:block th:each="entry : ${seatsByRow}">
             <div class="seat-row">
                 <span class="row-label" th:text="${entry.key}"></span>
-                <th:block th:each="seat : ${entry.value}">
-                    <button class="seat"
-                            th:classappend="${soldSeatIds.contains(seat.id) ? 'sold' : ''}"
-                            th:attr="data-seat-id=${seat.id}, data-row=${seat.rowNo}, data-col=${seat.colNo}"
-                            th:disabled="${soldSeatIds.contains(seat.id)}"
-                            th:text="${seat.colNo}"
-                            onclick="toggleSeat(this)">
-                    </button>
-                </th:block>
+                <div class="seats-group">
+                    <th:block th:each="seat, iterStat : ${entry.value}">
+                        <button class="seat"
+                                th:classappend="${soldSeatIds.contains(seat.id) ? 'sold' : ''} + ${seat.seatType != null and seat.seatType == 2 ? ' couple' : ''}"
+                                th:attr="data-seat-id=${seat.id}, data-row=${seat.rowNo}, data-col=${seat.colNo}"
+                                th:disabled="${soldSeatIds.contains(seat.id)}"
+                                th:text="${seat.colNo}"
+                                onclick="toggleSeat(this)">
+                        </button>
+                    </th:block>
+                </div>
             </div>
         </th:block>
     </div>
 
     <!-- Bottom Bar -->
     <div class="bottom-bar" th:if="${schedule != null}">
-        <div class="selected-info">
-            <div class="selected-seats" id="selectedSeats">未选择座位</div>
-            <div class="selected-count" id="selectedCount" th:text="'¥' + ${schedule.price} + '/张'"></div>
+        <div class="bottom-selected-preview" id="selectedPreview">
+            <span class="empty-hint">点击座位进行选择</span>
         </div>
-        <form id="orderForm" th:action="@{/order/confirm}" method="post">
-            <input type="hidden" name="scheduleId" th:value="${schedule.id}">
-            <input type="hidden" name="seatIds" id="seatIdsInput" value="">
-            <button type="submit" class="confirm-btn disabled" id="confirmBtn" onclick="return prepareOrder()">
-                请先选座
-            </button>
-        </form>
+        <div class="bottom-action">
+            <div class="price-info">
+                <div class="price-amount" id="priceAmount"><small>¥</small>0</div>
+                <div class="price-hint" th:text="'¥' + ${schedule.price} + '/张'"></div>
+            </div>
+            <form id="orderForm" th:action="@{/order/confirm}" method="post">
+                <input type="hidden" name="scheduleId" th:value="${schedule.id}">
+                <input type="hidden" name="seatIds" id="seatIdsInput" value="">
+                <button type="submit" class="confirm-btn disabled" id="confirmBtn" onclick="return prepareOrder()">
+                    请先选座
+                </button>
+            </form>
+        </div>
     </div>
 
     <script>
-        let selectedSeats = [];
+        const selectedSeats = [];
+        const unitPrice = parseFloat('[[${schedule.price}]]');
 
         function toggleSeat(btn) {
+            if (btn.classList.contains('sold') || btn.classList.contains('gap')) return;
+
             const seatId = btn.getAttribute('data-seat-id');
             const row = btn.getAttribute('data-row');
             const col = btn.getAttribute('data-col');
 
-            if (btn.classList.contains('sold')) return;
-
             if (btn.classList.contains('selected')) {
                 btn.classList.remove('selected');
-                selectedSeats = selectedSeats.filter(s => s.id !== seatId);
+                const idx = selectedSeats.findIndex(s => s.id === seatId);
+                if (idx > -1) selectedSeats.splice(idx, 1);
             } else {
                 if (selectedSeats.length >= 4) {
-                    alert('最多选择4个座位');
+                    showToast('最多选择4个座位');
                     return;
                 }
                 btn.classList.add('selected');
-                selectedSeats.push({id: seatId, row: row, col: col});
+                selectedSeats.push({ id: seatId, row: row, col: col });
             }
 
             updateBottomBar();
         }
 
         function updateBottomBar() {
-            const seatsEl = document.getElementById('selectedSeats');
-            const countEl = document.getElementById('selectedCount');
+            const preview = document.getElementById('selectedPreview');
+            const priceEl = document.getElementById('priceAmount');
             const btn = document.getElementById('confirmBtn');
             const input = document.getElementById('seatIdsInput');
 
             if (selectedSeats.length === 0) {
-                seatsEl.textContent = '未选择座位';
+                preview.innerHTML = '<span class="empty-hint">点击座位进行选择</span>';
+                priceEl.innerHTML = '<small>¥</small>0';
                 btn.textContent = '请先选座';
                 btn.classList.add('disabled');
             } else {
-                const desc = selectedSeats.map(s => s.row + '排' + s.col + '座').join('、');
-                seatsEl.textContent = desc;
+                preview.innerHTML = selectedSeats
+                    .map(s => `<span class="seat-tag"><i class="fas fa-couch"></i>${s.row}排${s.col}座</span>`)
+                    .join('');
+                const total = (unitPrice * selectedSeats.length).toFixed(1);
+                priceEl.innerHTML = '<small>¥</small>' + total;
                 btn.textContent = '确认选座';
                 btn.classList.remove('disabled');
                 input.value = selectedSeats.map(s => s.id).join(',');
@@ -337,11 +416,21 @@
 
         function prepareOrder() {
             if (selectedSeats.length === 0) {
-                alert('请先选择座位');
+                showToast('请先选择座位');
                 return false;
             }
-            // 还需要手机号，重定向到确认页面通过表单提交
             return true;
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.textContent = msg;
+            toast.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.8);color:#fff;padding:10px 24px;border-radius:20px;font-size:14px;z-index:9999;pointer-events:none;animation:toastFade 1.5s forwards';
+            const style = document.createElement('style');
+            style.textContent = '@keyframes toastFade{0%{opacity:0;transform:translate(-50%,-50%) scale(0.8)}15%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(0.9)}}';
+            document.head.appendChild(style);
+            document.body.appendChild(toast);
+            setTimeout(() => { toast.remove(); style.remove(); }, 1500);
         }
     </script>
 

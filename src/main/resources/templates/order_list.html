@@ -15,13 +15,7 @@
             --border: #eeeeee;
             --shadow: 0 2px 12px rgba(0,0,0,0.08);
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
             background: var(--bg);
@@ -31,7 +25,6 @@
             margin: 0 auto;
             min-height: 100vh;
         }
-
         .header {
             background: #fff;
             padding: 16px;
@@ -43,20 +36,10 @@
             align-items: center;
             gap: 12px;
         }
+        .header a { color: var(--text); font-size: 18px; text-decoration: none; }
+        .header span { font-size: 17px; font-weight: 600; }
 
-        .header a {
-            color: var(--text);
-            font-size: 18px;
-            text-decoration: none;
-        }
-
-        .header span {
-            font-size: 17px;
-            font-weight: 600;
-        }
-
-        /* Search */
-        .search-section {
+        .user-section {
             margin: 16px;
             background: var(--card-bg);
             border-radius: 12px;
@@ -64,66 +47,26 @@
             padding: 16px;
         }
 
-        .search-form {
-            display: flex;
-            gap: 10px;
-        }
-
-        .search-input {
-            flex: 1;
-            padding: 10px 14px;
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            font-size: 14px;
-            outline: none;
-        }
-
-        .search-input:focus {
-            border-color: var(--primary);
-        }
-
-        .search-btn {
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .search-tip {
-            font-size: 11px;
-            color: var(--text-secondary);
-            margin-top: 10px;
-            text-align: center;
-        }
-
-        /* Error */
-        .error-msg {
+        .msg-box {
             margin: 16px;
             padding: 12px 16px;
-            background: #FFF2F0;
-            border: 1px solid #FFCCC7;
             border-radius: 8px;
-            color: var(--primary);
             font-size: 13px;
         }
+        .msg-success { background: #F6FFED; color: #52C41A; }
+        .msg-error { background: #FFF2F0; color: #FF4D4F; }
 
-        /* Orders */
-        .order-list {
-            padding: 0 16px;
-        }
-
+        .order-list { padding: 0 16px; }
         .order-card {
             background: var(--card-bg);
             border-radius: 12px;
             box-shadow: var(--shadow);
             margin-bottom: 12px;
             overflow: hidden;
+            text-decoration: none;
+            color: var(--text);
+            display: block;
         }
-
         .order-header {
             padding: 12px 16px;
             border-bottom: 1px solid var(--border);
@@ -131,7 +74,6 @@
             justify-content: space-between;
             align-items: center;
         }
-
         .order-cinema {
             font-size: 14px;
             font-weight: 600;
@@ -139,50 +81,26 @@
             align-items: center;
             gap: 4px;
         }
-
         .order-status {
             font-size: 12px;
             font-weight: 600;
             padding: 3px 8px;
             border-radius: 10px;
         }
+        .status-paid { background: #F6FFED; color: #52c41a; }
+        .status-unpaid { background: #FFF7E6; color: #FAAD14; }
+        .status-cancelled { background: #F5F5F5; color: #999; }
+        .status-refunded { background: #FFF1F0; color: #FF4D4F; }
 
-        .status-paid {
-            background: #F6FFED;
-            color: #52c41a;
-        }
-
-        .status-unpaid {
-            background: #FFF7E6;
-            color: #FAAD14;
-        }
-
-        .status-refunded {
-            background: #F5F5F5;
-            color: #999;
-        }
-
-        .order-body {
-            padding: 14px 16px;
-        }
-
-        .order-movie-name {
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
+        .order-body { padding: 14px 16px; }
+        .order-movie-name { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
         .order-info-row {
             display: flex;
             font-size: 12px;
             color: var(--text-secondary);
             margin-bottom: 4px;
         }
-
-        .order-info-row .info-label {
-            min-width: 45px;
-        }
-
+        .order-info-row .info-label { min-width: 45px; }
         .order-footer {
             padding: 10px 16px;
             border-top: 1px solid var(--border);
@@ -190,31 +108,31 @@
             justify-content: space-between;
             align-items: center;
         }
-
-        .order-amount {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        .order-no {
-            font-size: 10px;
-            color: #ccc;
-        }
+        .order-amount { font-size: 16px; font-weight: 700; color: var(--primary); }
+        .order-no { font-size: 10px; color: #ccc; }
 
         .empty-state {
             text-align: center;
             padding: 80px 20px;
             color: var(--text-secondary);
         }
+        .empty-state i { font-size: 48px; display: block; margin-bottom: 16px; }
 
-        .empty-state i {
-            font-size: 48px;
-            display: block;
-            margin-bottom: 16px;
+        .reset-section {
+            margin: 16px;
+            text-align: center;
         }
+        .reset-btn {
+            background: #f5f5f5;
+            color: #999;
+            border: 1px solid #ddd;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .reset-btn:hover { background: #eee; }
 
-        /* Bottom Nav */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -230,7 +148,6 @@
             box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
             z-index: 100;
         }
-
         .nav-item {
             display: flex;
             flex-direction: column;
@@ -240,93 +157,89 @@
             color: var(--text-secondary);
             font-size: 11px;
         }
-
-        .nav-item.active {
-            color: var(--primary);
-        }
-
-        .nav-item i {
-            font-size: 20px;
-        }
+        .nav-item.active { color: var(--primary); }
+        .nav-item i { font-size: 20px; }
     </style>
 </head>
 <body>
 
-    <!-- Header -->
-    <div class="header">
-        <a href="javascript:history.back()"><i class="fas fa-chevron-left"></i></a>
-        <span>我的订单</span>
-    </div>
+<div class="header">
+    <a href="javascript:history.back()"><i class="fas fa-chevron-left"></i></a>
+    <span>我的订单</span>
+</div>
 
-    <!-- User Info -->
-    <div class="search-section" th:if="${user != null}">
-        <div style="display:flex;align-items:center;gap:12px;">
-            <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF4D4F,#E63946);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;"
-                 th:text="${#strings.substring(user.nickname, user.nickname.length() - 1)}"></div>
-            <div>
-                <div style="font-size:15px;font-weight:600;" th:text="${user.nickname}"></div>
-                <div style="font-size:12px;color:#999;" th:text="${user.phone}"></div>
-            </div>
+<div class="user-section" th:if="${user != null}">
+    <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF4D4F,#E63946);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;"
+             th:text="${#strings.substring(user.nickname, user.nickname.length() - 1)}"></div>
+        <div>
+            <div style="font-size:15px;font-weight:600;" th:text="${user.nickname}"></div>
+            <div style="font-size:12px;color:#999;" th:text="${user.phone}"></div>
         </div>
     </div>
+</div>
 
-    <!-- Error -->
-    <div class="error-msg" th:if="${error != null}" th:text="${error}"></div>
+<div class="msg-box msg-success" th:if="${message}" th:text="${message}"></div>
+<div class="msg-box msg-error" th:if="${error}" th:text="${error}"></div>
 
-    <!-- Order List -->
-    <div class="order-list" th:if="${orders != null and not #lists.isEmpty(orders)}">
-        <div th:each="order : ${orders}" class="order-card">
-            <div class="order-header">
-                <span class="order-cinema">
-                    <i class="fas fa-building"></i>
-                    <span th:text="${order.cinemaName}"></span>
-                </span>
-                <span class="order-status"
-                      th:classappend="${order.status == 1} ? 'status-paid' : (${order.status == 0} ? 'status-unpaid' : 'status-refunded')"
-                      th:text="${order.status == 1} ? '已支付' : (${order.status == 0} ? '待支付' : '已退款')"></span>
+<div class="order-list" th:if="${orders != null and not #lists.isEmpty(orders)}">
+    <a th:each="order : ${orders}" class="order-card" th:href="'/order/' + ${order.id}">
+        <div class="order-header">
+            <span class="order-cinema">
+                <i class="fas fa-building"></i>
+                <span th:text="${order.cinemaName}"></span>
+            </span>
+            <span class="order-status"
+                  th:classappend="${order.status == 0} ? 'status-unpaid' : (${order.status == 1} ? 'status-paid' : (${order.status == 2} ? 'status-cancelled' : 'status-refunded'))"
+                  th:text="${order.status == 0} ? '待支付' : (${order.status == 1} ? '已支付' : (${order.status == 2} ? '已取消' : '已退款'))"></span>
+        </div>
+        <div class="order-body">
+            <div class="order-movie-name" th:text="${order.movieName}"></div>
+            <div class="order-info-row">
+                <span class="info-label">影厅：</span>
+                <span th:text="${order.hallName}"></span>
             </div>
-            <div class="order-body">
-                <div class="order-movie-name" th:text="${order.movieName}"></div>
-                <div class="order-info-row">
-                    <span class="info-label">影厅：</span>
-                    <span th:text="${order.hallName}"></span>
-                </div>
-                <div class="order-info-row">
-                    <span class="info-label">时间：</span>
-                    <span th:text="${order.startTime != null ? #strings.substring(order.startTime.toString(), 0, 16) : ''}"></span>
-                </div>
-                <div class="order-info-row">
-                    <span class="info-label">座位：</span>
-                    <span th:text="${order.seatsInfo}"></span>
-                </div>
+            <div class="order-info-row">
+                <span class="info-label">时间：</span>
+                <span th:text="${order.startTime != null ? #strings.substring(order.startTime.toString(), 0, 16) : ''}"></span>
             </div>
-            <div class="order-footer">
-                <span class="order-no" th:text="${order.orderNo}"></span>
-                <span class="order-amount" th:text="'¥' + ${order.totalAmount}"></span>
+            <div class="order-info-row">
+                <span class="info-label">座位：</span>
+                <span th:text="${order.seatsInfo}"></span>
             </div>
         </div>
-    </div>
+        <div class="order-footer">
+            <span class="order-no" th:text="${order.orderNo}"></span>
+            <span class="order-amount" th:text="'¥' + ${order.totalAmount}"></span>
+        </div>
+    </a>
+</div>
 
-    <div class="empty-state" th:if="${orders != null and #lists.isEmpty(orders)}">
-        <i class="far fa-file-alt"></i>
-        <p>暂无订单记录</p>
-    </div>
+<div class="empty-state" th:if="${orders != null and #lists.isEmpty(orders)}">
+    <i class="far fa-file-alt"></i>
+    <p>暂无订单记录</p>
+</div>
 
-    <!-- Bottom Nav -->
-    <div class="bottom-nav">
-        <a href="/" class="nav-item">
-            <i class="fas fa-home"></i>
-            <span>首页</span>
-        </a>
-        <a href="/cinemas" class="nav-item">
-            <i class="fas fa-building"></i>
-            <span>影院</span>
-        </a>
-        <a href="/orders" class="nav-item active">
-            <i class="fas fa-ticket-alt"></i>
-            <span>订单</span>
-        </a>
-    </div>
+<div class="reset-section">
+    <form method="post" action="/order/reset" onsubmit="return confirm('确定重置所有订单数据？积分和优惠券也将重置')">
+        <button type="submit" class="reset-btn">重置所有订单数据</button>
+    </form>
+</div>
+
+<div class="bottom-nav">
+    <a href="/" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>首页</span>
+    </a>
+    <a href="/cinemas" class="nav-item">
+        <i class="fas fa-building"></i>
+        <span>影院</span>
+    </a>
+    <a href="/my" class="nav-item active">
+        <i class="fas fa-user"></i>
+        <span>我的</span>
+    </a>
+</div>
 
 </body>
 </html>

@@ -7,6 +7,7 @@ public class UserInfo {
     private String phone;
     private String nickname;
     private String avatar;
+    private Integer points;
     private Integer gender;
     private Integer status;
     private LocalDateTime createdAt;
@@ -20,6 +21,8 @@ public class UserInfo {
     public void setNickname(String nickname) { this.nickname = nickname; }
     public String getAvatar() { return avatar; }
     public void setAvatar(String avatar) { this.avatar = avatar; }
+    public Integer getPoints() { return points; }
+    public void setPoints(Integer points) { this.points = points; }
     public Integer getGender() { return gender; }
     public void setGender(Integer gender) { this.gender = gender; }
     public Integer getStatus() { return status; }

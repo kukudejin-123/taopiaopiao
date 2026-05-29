@@ -8,6 +8,7 @@
     <style>
         :root {
             --primary: #FF4D4F;
+            --primary-dark: #E63946;
             --bg: #f5f5f5;
             --card-bg: #ffffff;
             --text: #333333;
@@ -16,11 +17,7 @@
             --shadow: 0 2px 12px rgba(0,0,0,0.08);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
@@ -29,6 +26,7 @@
             max-width: 480px;
             margin: 0 auto;
             min-height: 100vh;
+            padding-bottom: 100px;
         }
 
         .back-header {
@@ -65,7 +63,6 @@
 
         .order-movie {
             padding: 20px 16px;
-            border-bottom: 1px solid var(--border);
             background: linear-gradient(135deg, #1a1a2e, #16213e);
             color: #fff;
         }
@@ -138,9 +135,7 @@
             font-weight: 600;
         }
 
-        .user-info {
-            flex: 1;
-        }
+        .user-info { flex: 1; }
 
         .user-name {
             font-size: 15px;
@@ -152,26 +147,306 @@
             color: var(--text-secondary);
         }
 
-        /* Pay Button */
-        .pay-section {
-            margin: 24px 16px;
+        .user-points {
+            font-size: 12px;
+            color: #ff9800;
+            margin-top: 2px;
         }
 
-        .total-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 16px;
+        .user-points i { margin-right: 2px; }
+
+        /* Coupon Section */
+        .coupon-section {
+            margin: 16px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
         }
 
-        .total-label {
+        .section-header {
+            padding: 14px 16px;
             font-size: 15px;
-            color: var(--text);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .total-amount {
+        .section-header i {
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        .coupon-list {
+            padding: 8px 0;
+        }
+
+        .coupon-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .coupon-item:active {
+            background: #f9f9f9;
+        }
+
+        .coupon-item.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .coupon-item + .coupon-item {
+            border-top: 1px dashed #eee;
+        }
+
+        .coupon-left {
+            width: 80px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .coupon-amount {
             font-size: 24px;
             font-weight: 700;
             color: var(--primary);
+            line-height: 1;
+        }
+
+        .coupon-amount small {
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .coupon-unit {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .coupon-right {
+            flex: 1;
+            margin-left: 12px;
+        }
+
+        .coupon-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .coupon-condition {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .coupon-expire {
+            font-size: 10px;
+            color: #bbb;
+            margin-top: 2px;
+        }
+
+        .coupon-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-left: 8px;
+            transition: all 0.2s;
+        }
+
+        .coupon-check.active {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .coupon-check.active i {
+            color: #fff;
+            font-size: 11px;
+        }
+
+        .no-coupon {
+            padding: 20px 16px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        /* Points Section */
+        .points-section {
+            margin: 16px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 16px;
+        }
+
+        .points-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .points-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .points-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .points-text .points-label {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .points-text .points-balance {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .points-deduct {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .points-toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .points-toggle.active {
+            background: var(--primary);
+        }
+
+        .points-toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #fff;
+            transition: transform 0.2s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .points-toggle.active::after {
+            transform: translateX(20px);
+        }
+
+        .points-slider {
+            margin-top: 12px;
+            display: none;
+        }
+
+        .points-slider.show {
+            display: block;
+        }
+
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slider-row input[type="range"] {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 4px;
+            border-radius: 2px;
+            background: #eee;
+            outline: none;
+        }
+
+        .slider-row input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 1px 4px rgba(255,77,79,0.3);
+        }
+
+        .slider-value {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+            min-width: 50px;
+            text-align: right;
+        }
+
+        /* Price Summary */
+        .price-summary {
+            margin: 16px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 16px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 14px;
+        }
+
+        .price-row.discount {
+            color: var(--primary);
+        }
+
+        .price-row.total {
+            border-top: 1px solid var(--border);
+            margin-top: 8px;
+            padding-top: 12px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .price-row.total .total-amount {
+            color: var(--primary);
+            font-size: 22px;
+        }
+
+        /* Pay Button */
+        .pay-section {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            padding: 12px 16px 20px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+            z-index: 100;
         }
 
         .pay-btn {
@@ -185,22 +460,18 @@
             font-weight: 600;
             cursor: pointer;
             transition: transform 0.15s;
+            box-shadow: 0 4px 15px rgba(255,77,79,0.3);
         }
 
         .pay-btn:active {
             transform: scale(0.97);
         }
 
-        .pay-btn:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-        }
-
         .pay-tip {
             text-align: center;
             font-size: 11px;
             color: var(--text-secondary);
-            margin-top: 10px;
+            margin-top: 8px;
         }
     </style>
 </head>
@@ -253,28 +524,218 @@
             <div class="user-info">
                 <div class="user-name" th:text="${user.nickname}"></div>
                 <div class="user-phone" th:text="${user.phone}"></div>
+                <div class="user-points">
+                    <i class="fas fa-coins"></i>
+                    <span th:text="'当前积分：' + ${user.points}"></span>
+                </div>
             </div>
-            <i class="fas fa-chevron-right" style="color:#ccc;"></i>
+        </div>
+
+        <!-- Coupon Section -->
+        <div class="coupon-section">
+            <div class="section-header">
+                <i class="fas fa-ticket-alt"></i>
+                <span>优惠券</span>
+                <span style="margin-left:auto;font-size:12px;color:#999;font-weight:400"
+                      th:text="${#lists.size(coupons)} + '张可用'"></span>
+            </div>
+            <div class="coupon-list" th:if="${#lists.size(coupons) > 0}">
+                <div class="coupon-item" th:each="coupon : ${coupons}"
+                     th:attr="data-coupon-id=${coupon.userCouponId}, data-type=${coupon.type}, data-discount=${coupon.discount}, data-min-amount=${coupon.minAmount}"
+                     th:classappend="${totalAmount.compareTo(coupon.minAmount) < 0 ? 'disabled' : ''}"
+                     onclick="selectCoupon(this)">
+                    <div class="coupon-left">
+                        <div class="coupon-amount">
+                            <small>¥</small><span th:if="${coupon.type == 1}" th:text="${coupon.discount.intValue()}"></span>
+                            <span th:if="${coupon.type == 2}" th:text="${#numbers.formatDecimal(coupon.discount * 100, 1, 0)} + '折'"></span>
+                        </div>
+                        <div class="coupon-unit" th:if="${coupon.type == 1}">满减券</div>
+                        <div class="coupon-unit" th:if="${coupon.type == 2}">折扣券</div>
+                    </div>
+                    <div class="coupon-right">
+                        <div class="coupon-name" th:text="${coupon.name}"></div>
+                        <div class="coupon-condition" th:text="'满' + ${coupon.minAmount.intValue()} + '元可用'"></div>
+                        <div class="coupon-expire" th:text="'有效期至 ' + ${#strings.substring(coupon.endTime.toString(), 0, 10)}"></div>
+                    </div>
+                    <div class="coupon-check">
+                        <i class="fas fa-check" style="display:none"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="no-coupon" th:if="${#lists.size(coupons) == 0}">
+                暂无可用优惠券
+            </div>
+        </div>
+
+        <!-- Points Section -->
+        <div class="points-section" th:if="${user != null and user.points > 0}">
+            <div class="points-row">
+                <div class="points-info">
+                    <div class="points-icon"><i class="fas fa-coins"></i></div>
+                    <div class="points-text">
+                        <div class="points-label">积分抵扣</div>
+                        <div class="points-balance" th:text="'可用 ' + ${user.points} + ' 积分（' + ${user.points / pointsToYuan} + '元）'"></div>
+                    </div>
+                </div>
+                <div class="points-toggle" id="pointsToggle" onclick="togglePoints()"></div>
+            </div>
+            <div class="points-slider" id="pointsSlider">
+                <div class="slider-row">
+                    <input type="range" id="pointsRange" min="0" th:attr="max=${user.points}" value="0"
+                           step="100" oninput="updatePoints(this.value)">
+                    <div class="slider-value" id="pointsValue">¥0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Price Summary -->
+        <div class="price-summary">
+            <div class="price-row">
+                <span>票价小计</span>
+                <span id="subtotal" th:text="'¥' + ${totalAmount}"></span>
+            </div>
+            <div class="price-row discount" id="couponDiscountRow" style="display:none">
+                <span>优惠券减免</span>
+                <span id="couponDiscount">-¥0</span>
+            </div>
+            <div class="price-row discount" id="pointsDiscountRow" style="display:none">
+                <span>积分抵扣</span>
+                <span id="pointsDiscount">-¥0</span>
+            </div>
+            <div class="price-row total">
+                <span>实付金额</span>
+                <span class="total-amount" id="payAmount" th:text="'¥' + ${totalAmount}"></span>
+            </div>
         </div>
 
         <form id="payForm" th:action="@{/order/create}" method="post" style="display:none;">
             <input type="hidden" name="scheduleId" th:value="${schedule.id}">
             <input type="hidden" name="seatIds" th:value="${seatIds}">
+            <input type="hidden" name="userCouponId" id="couponInput" value="">
+            <input type="hidden" name="pointsUsed" id="pointsInput" value="0">
         </form>
 
         <!-- Pay -->
         <div class="pay-section">
-            <div class="total-row">
-                <span class="total-label">合计金额</span>
-                <span class="total-amount" th:text="'¥' + ${totalAmount}"></span>
-            </div>
-            <button class="pay-btn" onclick="submitPay()">确认支付</button>
+            <button class="pay-btn" onclick="submitPay()">
+                确认支付 <span id="payBtnAmount" th:text="'¥' + ${totalAmount}"></span>
+            </button>
             <div class="pay-tip">支付即表示同意《购票服务协议》</div>
         </div>
     </th:block>
 
-    <script>
+    <script th:inline="javascript">
+        const totalAmount = parseFloat(/*[[${totalAmount}]]*/ 0);
+        const userPoints = parseInt(/*[[${user?.points}]]*/ 0);
+        const pointsToYuan = parseInt(/*[[${pointsToYuan}]]*/ 100);
+        let selectedCouponId = null;
+        let couponDiscountVal = 0;
+        let usePointsVal = 0;
+        let pointsEnabled = false;
+
+        function selectCoupon(el) {
+            if (el.classList.contains('disabled')) return;
+
+            const couponId = el.getAttribute('data-coupon-id');
+            const type = parseInt(el.getAttribute('data-type'));
+            const discount = parseFloat(el.getAttribute('data-discount'));
+            const minAmount = parseFloat(el.getAttribute('data-min-amount'));
+
+            // 取消之前选中的
+            document.querySelectorAll('.coupon-item').forEach(item => {
+                item.querySelector('.coupon-check').classList.remove('active');
+                item.querySelector('.coupon-check i').style.display = 'none';
+            });
+
+            if (selectedCouponId === couponId) {
+                // 取消选择
+                selectedCouponId = null;
+                couponDiscountVal = 0;
+            } else {
+                // 选择新优惠券
+                el.querySelector('.coupon-check').classList.add('active');
+                el.querySelector('.coupon-check i').style.display = '';
+                selectedCouponId = couponId;
+
+                if (type === 1) {
+                    couponDiscountVal = discount;
+                } else if (type === 2) {
+                    couponDiscountVal = totalAmount * (1 - discount);
+                }
+            }
+
+            recalculate();
+        }
+
+        function togglePoints() {
+            pointsEnabled = !pointsEnabled;
+            const toggle = document.getElementById('pointsToggle');
+            const slider = document.getElementById('pointsSlider');
+
+            if (pointsEnabled) {
+                toggle.classList.add('active');
+                slider.classList.add('show');
+            } else {
+                toggle.classList.remove('active');
+                slider.classList.remove('show');
+                usePointsVal = 0;
+                document.getElementById('pointsRange').value = 0;
+                recalculate();
+            }
+        }
+
+        function updatePoints(val) {
+            usePointsVal = parseInt(val);
+            recalculate();
+        }
+
+        function recalculate() {
+            let remaining = totalAmount - couponDiscountVal;
+            if (remaining < 0) remaining = 0;
+
+            let pointsDeduct = 0;
+            if (pointsEnabled && usePointsVal > 0) {
+                pointsDeduct = usePointsVal / pointsToYuan;
+                if (pointsDeduct > remaining) {
+                    pointsDeduct = remaining;
+                    // 调整实际使用积分
+                    usePointsVal = Math.floor(remaining * pointsToYuan);
+                }
+            }
+
+            const payAmount = Math.max(0, remaining - pointsDeduct);
+
+            // 更新UI
+            const couponRow = document.getElementById('couponDiscountRow');
+            if (couponDiscountVal > 0) {
+                couponRow.style.display = 'flex';
+                document.getElementById('couponDiscount').textContent = '-¥' + couponDiscountVal.toFixed(1);
+            } else {
+                couponRow.style.display = 'none';
+            }
+
+            const pointsRow = document.getElementById('pointsDiscountRow');
+            if (pointsDeduct > 0) {
+                pointsRow.style.display = 'flex';
+                document.getElementById('pointsDiscount').textContent = '-¥' + pointsDeduct.toFixed(2);
+            } else {
+                pointsRow.style.display = 'none';
+            }
+
+            document.getElementById('payAmount').textContent = '¥' + payAmount.toFixed(2);
+            document.getElementById('payBtnAmount').textContent = '¥' + payAmount.toFixed(2);
+            document.getElementById('pointsValue').textContent = '¥' + pointsDeduct.toFixed(2);
+
+            // 更新表单
+            document.getElementById('couponInput').value = selectedCouponId || '';
+            document.getElementById('pointsInput').value = pointsEnabled ? usePointsVal : 0;
+        }
+
         function submitPay() {
+            const couponInput = document.getElementById('couponInput');
+            if (!couponInput.value) {
+                couponInput.disabled = true;
+            }
             document.getElementById('payForm').submit();
         }
     </script>

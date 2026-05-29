@@ -29,4 +29,12 @@ public class UserService {
     public UserInfo getUserById(Long id) {
         return userInfoMapper.findById(id);
     }
+
+    public void addPoints(Long userId, int points) {
+        userInfoMapper.addPoints(userId, points);
+    }
+
+    public void deductPoints(Long userId, int points) {
+        userInfoMapper.deductPoints(userId, points);
+    }
 }

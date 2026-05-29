@@ -14,6 +14,11 @@ public class OrderInfo {
     private LocalDateTime payTime;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
+    private String moviePoster;
+    private BigDecimal price;
+    private Integer pointsUsed;
+    private Integer pointsEarned;
+    private Long couponId;
 
     // JOIN fields
     private String movieName;
@@ -42,7 +47,6 @@ public class OrderInfo {
     public void setCreateTime(LocalDateTime createTime) { this.createTime = createTime; }
     public LocalDateTime getUpdateTime() { return updateTime; }
     public void setUpdateTime(LocalDateTime updateTime) { this.updateTime = updateTime; }
-
     public String getMovieName() { return movieName; }
     public void setMovieName(String movieName) { this.movieName = movieName; }
     public String getCinemaName() { return cinemaName; }
@@ -53,4 +57,14 @@ public class OrderInfo {
     public void setStartTime(LocalDateTime startTime) { this.startTime = startTime; }
     public String getSeatsInfo() { return seatsInfo; }
     public void setSeatsInfo(String seatsInfo) { this.seatsInfo = seatsInfo; }
+    public String getMoviePoster() { return moviePoster; }
+    public void setMoviePoster(String moviePoster) { this.moviePoster = moviePoster; }
+    public BigDecimal getPrice() { return price; }
+    public void setPrice(BigDecimal price) { this.price = price; }
+    public Integer getPointsUsed() { return pointsUsed; }
+    public void setPointsUsed(Integer pointsUsed) { this.pointsUsed = pointsUsed; }
+    public Integer getPointsEarned() { return pointsEarned; }
+    public void setPointsEarned(Integer pointsEarned) { this.pointsEarned = pointsEarned; }
+    public Long getCouponId() { return couponId; }
+    public void setCouponId(Long couponId) { this.couponId = couponId; }
 }
